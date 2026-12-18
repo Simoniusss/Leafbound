@@ -87,13 +87,13 @@ defineExpose({ focusAndSelect })
         @keydown="handleKey"
         @keyup="handleKey"
         @blur="handleBlur"
-        class="h-[2.625rem] w-full rounded-lg border border-foreground/20 bg-background/60 px-3 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-150 hover:border-foreground/35 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-destructive/30"
-        :class="{ 'pe-11': isPassword }"
+        class="h-14 w-full rounded-lg border border-foreground/20 bg-background/60 px-3 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-150 hover:border-foreground/35 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-destructive/30"
+        :class="{ 'pe-14': isPassword }"
       />
       <button
         v-if="isPassword"
         type="button"
-        class="absolute end-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:text-primary"
+        class="absolute end-1.5 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:text-primary"
         :aria-label="revealLabel"
         :aria-pressed="revealed"
         :aria-controls="id"

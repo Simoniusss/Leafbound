@@ -110,9 +110,17 @@ export function htmlToBlocks(html: string): string[] {
   const chunks = fromFirstBlock.split(BLOCK_SPLIT_RE);
   chunks[chunks.length - 1] += cleanedHtml.slice(lastGt + 1);
 
-  // Only the text conversion below changed: the split above still decides block
-  // boundaries, so block indices stay aligned with Foliate's highlight blocks.
-  return chunks.map((chunk) => blockText(chunk)).filter((t) => t.length > 0);
+  // Repeated markup (such as separators or malformed tails) needs a single parse per
+  // run. Keep every nonempty occurrence to preserve the reader's block indices.
+  const blocks: string[] = [];
+  let previous: string | undefined;
+  let text = '';
+  for (const chunk of chunks) {
+    if (chunk !== previous) text = blockText(chunk);
+    previous = chunk;
+    if (text) blocks.push(text);
+  }
+  return blocks;
 }
 
 /**

@@ -11,21 +11,24 @@ This is a modified version of BookOrbit and is not an official BookOrbit release
 Install Docker with Compose. For a fresh install, run the following in a terminal.
 
 ```sh
-git clone --branch leafbound-0.1.0 https://github.com/Simoniusss/Leafbound.git
+git clone --branch leafbound-0.2.0 https://github.com/Simoniusss/Leafbound.git
 cd Leafbound
 mkdir -p books data/app data/postgres
 cp .env.example .env
-docker build -t leafbound:0.1.0 .
+docker build -t leafbound:0.2.0 .
 ```
 
-Set APP_URL in .env to the HTTPS origin you will open on your phone. Set POSTGRES_PASSWORD and JWT_SECRET to separate values generated with `openssl rand -hex 32`. Generate SETUP_BOOTSTRAP_TOKEN with `openssl rand -hex 16`. Keep APP_IMAGE set to leafbound:0.1.0. Point BOOKS_HOST_PATH to your books and check the PUID and PGID permissions.
+Set APP_URL in .env to the HTTPS origin you will open on your phone. Set POSTGRES_PASSWORD and JWT_SECRET to separate values generated with `openssl rand -hex 32`. Generate SETUP_BOOTSTRAP_TOKEN with `openssl rand -hex 16`. Keep APP_IMAGE set to leafbound:0.2.0. Point BOOKS_HOST_PATH to your books and check the PUID and PGID permissions.
 
 Start with `docker compose up -d`. Put a reverse proxy with a trusted TLS certificate in front of port 3000. Open the site and use your bootstrap token to create the first account. These instructions assume a fresh installation. Back up any existing library and database before migrating, as the Compose service and volume names are shared with upstream.
 
 ## On a phone
 
-- **Android 8 or later**. Build the [Android app](mobile/android) on Linux with JDK 21, zip, Android SDK Platform 35 and Build Tools 35.0.1. Set ANDROID_HOME to the SDK directory and run `./mobile/android/build.sh`. Install the resulting Leafbound-debug.apk for testing. The script creates a local debug key. Use your own release signing key for distribution.
-- **Connecting**. Enter the HTTPS origin of a trusted Leafbound server without a subpath. The native launcher remembers the address. Sign in with a local account. The server bar returns to the launcher. Android Back navigates the reader history. Sign out in the reader before sharing your device. Returning to the launcher keeps your session.
+[Download the signed Android APK and checksum](https://github.com/Simoniusss/Leafbound/releases/tag/leafbound-0.2.0)
+
+- **Android**. Use a current Android System WebView with the browsing data deletion feature. The package requires Android 8 or later. Devices without a compatible WebView cannot connect. Uninstall the earlier debug package first after syncing any reading progress. Its test signing key differs from the release key.
+- **Connecting**. Enter the origin of your trusted server, such as `https://books.example.org` or `https://books.example.org:8443`. Use a valid system-trusted certificate whose name matches your server and a local account. Do not forward the server directly to the internet if you only need LAN or VPN access. See the [security and build guide](mobile/android/README.md).
+- **Kobo and KOReader**. Configure your device on the server under reader settings. Devices sync with the same server independently of the phone. Keep device tokens private and use HTTPS. The Android app does not pair directly with a Kobo.
 - **iPhone and iPad**. Open your server in Safari, tap Share, choose Add to Home Screen and enable Open as Web App if offered. Android users can also install the web app from Chrome.
 
 The Android app runs the server's reader in Android System WebView. Keep WebView current. Use the browser for external identity providers, file uploads and exports. Native offline downloads and background playback controls are outside this first version. A working server is required.

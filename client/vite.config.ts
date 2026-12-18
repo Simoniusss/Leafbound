@@ -28,7 +28,7 @@ export default defineConfig({
     lucideIconsPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      injectRegister: false,
       includeAssets: [
         'favicon.ico',
         'favicon.svg',

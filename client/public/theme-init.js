@@ -25,6 +25,16 @@
   }
 
   var root = document.documentElement
+  if (navigator.userAgent.includes(' LeafboundAndroid/')) {
+    root.setAttribute('data-leafbound-android', '')
+    // Also restrict redirects and WebSockets which WebView request interception cannot reliably see.
+    var policy = document.createElement('meta')
+    policy.httpEquiv = 'Content-Security-Policy'
+    policy.content =
+      "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; font-src 'self' data: blob:; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: wss://" +
+      location.host
+    document.head.appendChild(policy)
+  }
   var theme = readStoredValue('theme', 'system')
   var accent = readStoredValue('accent', 'teal')
   var radius = readStoredValue('radius', 'default')

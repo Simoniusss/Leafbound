@@ -26,3 +26,4 @@ modified versions, preservation, and trademarks.
 
 Leafbound, modified 18 December 2026. This is a modified version of BookOrbit and is not an official BookOrbit release.
 Changes include original artwork, theme and navigation updates, mobile web installation and an Android WebView client.
+Version 0.2.0 adds Material 3 Android controls, HTTPS identity checks, session cleanup, Android web privacy restrictions and repeated text block handling for read-aloud.

@@ -173,6 +173,10 @@ describe('htmlToBlocks on adversarial input', () => {
     expect(timed(html).ms).toBeLessThan(LIMIT_MS);
   });
 
+  it('keeps repeated spoken blocks in order and drops empty blocks', () => {
+    expect(htmlToBlocks('<p>One</p><p>One</p><p></p><p></p><p>Two</p><p>One</p>')).toEqual(['One', 'One', 'Two', 'One']);
+  });
+
   it('still returns the text before an unterminated tail', () => {
     expect(htmlToBlocks('<body><p>One</p><p>Two</p><p ')).toEqual(['One', 'Two']);
   });

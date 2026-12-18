@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Leafbound</string>
+    <string name="heading">Connect your library</string>
+    <string name="intro">Only connect to a server you trust. Its operator can see your account and reading activity.</string>
+    <string name="address">Server address</string>
+    <string name="example">https://books.example.org</string>
+    <string name="remember">Remember this server on this device</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Checking server…</string>
+    <string name="clearing">Clearing local session…</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="leave">End this session?</string>
+    <string name="leave_body">This clears cookies, offline files and site data on this device. Unsynced progress may be lost. To revoke the server session, sign out in the library first.</string>
+    <string name="stay">Keep reading</string>
+    <string name="invalid">Enter an HTTPS origin without a path, credentials or query.</string>
+    <string name="unavailable">Could not verify this library. Check the address, network, certificate and server version.</string>
+    <string name="changed">This server’s identity changed. Check with its owner before forgetting the saved address and reconnecting.</string>
+    <string name="expired">For privacy, reconnect after five minutes away.</string>
+    <string name="update">Update Android System WebView to enable secure data clearing.</string>
+    <string name="blocked">External navigation blocked. Use your browser for external sign-in.</string>
+    <string name="legal">Privacy and legal notices</string>
+    <string name="privacy">Use a trusted HTTPS server and a local account. Leafbound adds no analytics. Your server may contact providers you enable. Only the server address and instance ID are remembered if selected. Uncheck the box to forget both. Site data is cleared on disconnect, on launch and when returning after five minutes away. Links below open in your browser.</string>
+    <string name="license">This is a modified version of BookOrbit and is not an official BookOrbit release. Modified 18 December 2026.\n\nCopyright (C) 2025-2026 neon. Additional copyright is held by the respective BookOrbit contributors.\n\nLicensed under the GNU Affero General Public License, version 3 only, with additional terms. This software is provided without warranty. You may redistribute and modify it under those terms.</string>
+    <string name="powered">Powered by BookOrbit</string>
+    <string name="source">Leafbound source code</string>
+</resources>

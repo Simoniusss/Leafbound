@@ -1,1 +1,11 @@
 *.apk*
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+*.properties.local
+*.p12
+*.pem
+*.key
+password.txt

@@ -49,3 +49,10 @@ await bootstrapSession()
 
 app.use(router)
 app.mount('#app')
+
+// The Android reader clears site data at disconnect and must not cache an offline shell.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !document.documentElement.hasAttribute('data-leafbound-android')) {
+  const register = () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => undefined)
+  if (document.readyState === 'complete') void register()
+  else window.addEventListener('load', register, { once: true })
+}
