@@ -10,7 +10,7 @@ if [[ -z "${LEAFBOUND_KEYSTORE:-}" ]]; then
 fi
 : "${LEAFBOUND_PASSWORD_FILE:?Supply the path to the keystore password file}"
 signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-apk=Leafbound-0.2.0.apk
+apk=Leafbound-0.3.0.apk
 "$signer" sign --ks "$LEAFBOUND_KEYSTORE" --ks-pass "file:$LEAFBOUND_PASSWORD_FILE" \
     --ks-key-alias leafbound --v4-signing-enabled false --out "$apk" \
     build/outputs/apk/release/Leafbound-release-unsigned.apk

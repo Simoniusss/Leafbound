@@ -5,13 +5,16 @@ plugins {
 android {
     namespace 'io.github.simoniusss.leafbound'
     compileSdk 36
+    useLibrary 'android.test.runner'
+    useLibrary 'android.test.base'
 
     defaultConfig {
         applicationId 'io.github.simoniusss.leafbound'
         minSdk 26
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
         targetSdk 36
-        versionCode 2
-        versionName '0.2.0'
+        versionCode 3
+        versionName '0.3.0'
     }
 
     compileOptions {
@@ -22,7 +25,14 @@ android {
 
 dependencies {
     implementation 'com.google.android.material:material:1.14.0'
-    implementation 'androidx.webkit:webkit:1.18.0'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20261213'
+}
+
+android.testOptions.unitTests.includeAndroidResources = true
+tasks.withType(Test).configureEach {
+    maxHeapSize = '1024m'
+    systemProperty 'user.home', System.getenv('HOME') ?: System.getProperty('user.home')
+    systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
 }

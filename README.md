@@ -24,14 +24,16 @@ Start with `docker compose up -d`. Put a reverse proxy with a trusted TLS certif
 
 ## On a phone
 
-[Download the signed Android APK and checksum](https://github.com/Simoniusss/Leafbound/releases/tag/leafbound-0.2.0)
+[Download the signed Android APK and checksum](https://github.com/Simoniusss/Leafbound/releases/tag/leafbound-0.3.0)
 
-- **Android**. Use a current Android System WebView with the browsing data deletion feature. The package requires Android 8 or later. Devices without a compatible WebView cannot connect. Uninstall the earlier debug package first after syncing any reading progress. Its test signing key differs from the release key.
+[![Add to Obtainium](https://img.shields.io/badge/Add_to_Obtainium-6438B5?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://raw.githubusercontent.com/Simoniusss/Leafbound/android-downloads/index.html)
+
+- **Android 8+**. The native Material 3 app downloads DRM-free EPUB text and PDF files. Open Downloads to read offline. Page changes sync to your server automatically when Android allows network access.
 - **Connecting**. Enter the origin of your trusted server, such as `https://books.example.org` or `https://books.example.org:8443`. Use a valid system-trusted certificate whose name matches your server and a local account. Do not forward the server directly to the internet if you only need LAN or VPN access. See the [security and build guide](mobile/android/README.md).
 - **Kobo and KOReader**. Configure your device on the server under reader settings. Devices sync with the same server independently of the phone. Keep device tokens private and use HTTPS. The Android app does not pair directly with a Kobo.
 - **iPhone and iPad**. Open your server in Safari, tap Share, choose Add to Home Screen and enable Open as Web App if offered. Android users can also install the web app from Chrome.
 
-The Android app runs the server's reader in Android System WebView. Keep WebView current. Use the browser for external identity providers, file uploads and exports. Native offline downloads and background playback controls are outside this first version. A working server is required.
+Sign out and disconnect in 0.2.0 before upgrading to clear old browsing data. The signed update preserves the Android package identity. Sign in again to start a native session. Keep using the browser for SSO, uploads, illustrated or fixed-layout EPUBs, comics and audio.
 
 ## Source and credits
 
