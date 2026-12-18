@@ -1,6 +1,6 @@
-# Leafbound for Android 0.2.0
+# Leafbound for Android 0.3.0
 
-[Signed APK](./Leafbound-0.2.0.apk) · [SHA-256](./Leafbound-0.2.0.apk.sha256) · [Complete corresponding source](https://github.com/Simoniusss/Leafbound/tree/leafbound-0.2.0) · [Setup and verification](https://github.com/Simoniusss/Leafbound/blob/leafbound-0.2.0/mobile/android/README.md)
+[Signed APK](./Leafbound-0.3.0.apk) · [SHA-256](./Leafbound-0.3.0.apk.sha256) · [Complete corresponding source](https://github.com/Simoniusss/Leafbound/tree/leafbound-0.3.0) · [Setup and verification](https://github.com/Simoniusss/Leafbound/blob/leafbound-0.3.0/mobile/android/README.md)
 
 This is a modified version of BookOrbit and is not an official BookOrbit release. Modified 18 December 2026.
 
