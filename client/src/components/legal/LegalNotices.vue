@@ -40,6 +40,9 @@ const ADDITIONAL_TERMS_URL = `${PROJECT_URL}/blob/main/ADDITIONAL_TERMS.md`
         </div>
 
         <div class="mt-6 space-y-4 text-sm">
+          <p class="font-semibold">
+            Leafbound · 18 December 2026<br />This is a modified version of BookOrbit and is not an official BookOrbit release.
+          </p>
           <a
             :href="PROJECT_URL"
             target="_blank"
@@ -60,7 +63,7 @@ const ADDITIONAL_TERMS_URL = `${PROJECT_URL}/blob/main/ADDITIONAL_TERMS.md`
 
           <div class="grid gap-2 sm:grid-cols-3">
             <a
-              :href="PROJECT_URL"
+              href="https://github.com/Simoniusss/Leafbound/tree/leafbound-0.1.0"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1.5 rounded-md border border-border px-3 py-2 font-medium text-foreground outline-hidden hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"

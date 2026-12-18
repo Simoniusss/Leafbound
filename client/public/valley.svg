@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 950" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eadcbf"/><stop offset=".58" stop-color="#ffeac2"/><stop offset="1" stop-color="#e7b777"/></linearGradient>
+<path id="pine" d="M0 0l-11 38 6-3-15 30 9-4-17 32 12-4-17 31 30-7v30h6v-30l31 7-18-32 13 5-18-33 10 5L6 35l6 3z"/>
+<g id="grove"><use href="#pine" y="40"/><use href="#pine" x="30"/><use href="#pine" x="62" y="25"/><use href="#pine" x="92" y="53"/><use href="#pine" x="120" y="19"/></g>
+<filter id="grain"><feTurbulence baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v950H0z"/>
+<circle cx="466" cy="346" r="118" fill="#d96039"/>
+<path fill="#fff1d2" d="M0 260l175-7 54-12 40 6 84 1 98 6-237 6zm800 45-123-5-49-9-67 4-70 9 99 4zM50 326l154-10 37-8 169 15z"/>
+<path stroke="#203c35" stroke-width="4" fill="none" d="M235 212q14-3 23 7 4-12 21-16m-78 49q11-3 17 4 4-9 13-11m74-56q10-2 16 6 3-10 16-13"/>
+<path fill="#db995e" d="M0 370l125-29 142 58 47-7 81 36 83-35 47 7 99-50 37 2 139-72v290H0z"/>
+<path fill="#af6040" d="M0 330Q145 344 278 443T800 418v161H0z"/>
+<path fill="#718778" d="M800 349Q688 369 560 452T0 526v56h800z"/>
+<path fill="#39655c" d="M0 412q144 35 230 95l223 62H0zm800 27Q585 490 492 560h308z"/>
+<path fill="#fbe6b9" d="M0 569h800v300H0z"/>
+<path fill="#90aa96" d="M0 577h427l-111 13 144 7-246 20 261 7-370 35 336 22-267 30 626-25v148H0zm800 0H520l184 9-194 22 230 8-201 28 261-9z"/>
+<path fill="#d96039" d="M463 586l55 4-87 3zm-39 24 93-4-41 9zm-32 37 165-7-78 14zm-5 24 130-4-90 11z"/>
+<g fill="#224c44"><use href="#grove" transform="translate(0 370) scale(1.6)"/><use href="#grove" transform="translate(202 484) scale(.8)"/><use href="#grove" transform="translate(630 435) scale(1.2)"/><path d="M0 495l269 75 82 25L0 625zm800 15-145 24-107 50 252 8z"/></g>
+<g fill="#123933"><use href="#grove" transform="translate(630 263) scale(3.1)"/><use href="#grove" transform="translate(-60 372) scale(2.2)"/><path d="M0 614l225 54 88 61 182 18-495 91zm800-36-150 51-112 51-254 58L0 844v106h800z"/></g>
+<path fill="#092c28" d="M0 700Q226 886 800 726v224H0z"/>
+<path width="800" height="950" d="M0 0h800v950H0z" filter="url(#grain)" opacity=".28" style="mix-blend-mode:multiply"/>
+</svg>

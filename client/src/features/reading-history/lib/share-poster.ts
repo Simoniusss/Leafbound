@@ -1,5 +1,3 @@
-import { BRAND_GALAXY, BRAND_WORDMARK } from '@/lib/brand-mark'
-
 export type PosterShape = 'square' | 'story' | 'wide'
 export type PosterLook = 'dark' | 'light'
 
@@ -112,31 +110,12 @@ export function fitTiles(count: number, width: number, height: number, gap: numb
 
 /** The sidebar's wordmark, right-aligned and centred on `centerY`. */
 function drawBrand(ctx: CanvasRenderingContext2D, style: PosterStyle, ink: string, right: number, centerY: number) {
-  const height = 30
-  const unit = height / BRAND_WORDMARK.height
   ctx.save()
-  ctx.translate(right - BRAND_WORDMARK.width * unit, centerY - height / 2)
-  ctx.scale(unit, unit)
-  ctx.fillStyle = ink
-  ctx.fill(new Path2D(BRAND_WORDMARK.book))
-  ctx.fillStyle = style.accent
-  ctx.fill(new Path2D(BRAND_WORDMARK.rbit))
-
-  const { x, y, size } = BRAND_WORDMARK.galaxy
-  ctx.translate(x, y)
-  ctx.scale(size / 24, size / 24)
-  ctx.strokeStyle = style.accent
-  ctx.lineWidth = BRAND_GALAXY.armStroke
-  ctx.lineJoin = 'round'
-  for (const arm of BRAND_GALAXY.arms) {
-    const path = new Path2D(arm)
-    ctx.fill(path)
-    ctx.stroke(path)
-  }
+  ctx.font = '600 34px Georgia, serif'
+  ctx.textAlign = 'right'
+  ctx.textBaseline = 'middle'
   ctx.fillStyle = style.look === 'dark' ? ink : style.accent
-  ctx.beginPath()
-  ctx.arc(12, 12, BRAND_GALAXY.coreRadius, 0, Math.PI * 2)
-  ctx.fill()
+  ctx.fillText('Leafbound', right, centerY)
   ctx.restore()
 }
 

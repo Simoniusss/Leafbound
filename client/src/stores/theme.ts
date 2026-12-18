@@ -140,7 +140,7 @@ export const useThemeStore = defineStore('theme', () => {
   const accent = ref<Accent>(storedChoice('accent', ACCENT_IDS, DEFAULT_ACCENT))
   const radius = ref<Radius>(storedChoice('radius', RADIUS_IDS, DEFAULT_RADIUS))
   // A background that has since been removed falls back to the quietest pattern, not the default.
-  const background = ref<Background>(storedChoice('background', BACKGROUND_IDS, 'vinyl', 'dots'))
+  const background = ref<Background>(storedChoice('background', BACKGROUND_IDS, 'none', 'dots'))
   const brightness = ref<number>(storage.get<number>('brightness', DEFAULT_SURFACE_BRIGHTNESS))
   const surfaceOpacity = ref<number>(clampSurfaceOpacity(storage.get<number>('surfaceOpacity', SURFACE_OPACITY_DEFAULT)))
   const style = ref<Style>(storedChoice('style', STYLE_IDS, DEFAULT_STYLE))

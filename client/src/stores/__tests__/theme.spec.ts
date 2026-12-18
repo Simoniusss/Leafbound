@@ -230,15 +230,15 @@ describe('useThemeStore', () => {
       document.documentElement.removeAttribute('data-surface')
     })
 
-    it('starts on the Nostalgia style with the teal accent and steel palette', () => {
+    it('starts on the Nostalgia style with the teal accent and sepia palette', () => {
       setActivePinia(createPinia())
       const store = useThemeStore()
 
       expect(store.style).toBe('nostalgia')
       expect(store.accent).toBe('teal')
-      expect(store.surfacePalette).toBe('steel')
+      expect(store.surfacePalette).toBe('sepia')
       expect(document.documentElement.getAttribute('data-style')).toBe('nostalgia')
-      expect(document.documentElement.getAttribute('data-surface')).toBe('steel')
+      expect(document.documentElement.getAttribute('data-surface')).toBe('sepia')
     })
 
     it('paints a style and surface palette as soon as they are set, then persists them', async () => {
@@ -262,7 +262,7 @@ describe('useThemeStore', () => {
       const store = useThemeStore()
 
       expect(store.style).toBe('nostalgia')
-      expect(store.surfacePalette).toBe('steel')
+      expect(store.surfacePalette).toBe('sepia')
     })
 
     it('keeps the accent, radius and background when the style changes', () => {
@@ -393,7 +393,7 @@ describe('useThemeStore', () => {
 
       expect(store.glowReach).toBe(GLOW_REACH_DEFAULT)
       expect(root.style.getPropertyValue('--glow-reach')).toBe(String(GLOW_REACH_DEFAULT / 100))
-      expect(root.getAttribute('data-glow')).toBe('on')
+      expect(root.getAttribute('data-glow')).toBe('off')
 
       store.setGlowReach(150)
       expect(root.style.getPropertyValue('--glow-reach')).toBe('1.5')

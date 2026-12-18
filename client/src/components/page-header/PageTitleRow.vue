@@ -48,10 +48,7 @@ function handleSearch() {
 <template>
   <div class="flex min-h-11 items-center gap-3 max-sm:flex-wrap max-sm:gap-y-2 sm:gap-3.5" data-testid="page-title-row">
     <PageMenuButton class="-ms-1 size-9" />
-    <span
-      class="grid size-9 shrink-0 place-items-center rounded-[9px] border border-primary/30 bg-primary/12 text-primary max-md:hidden sm:size-11 sm:rounded-[10px]"
-      aria-hidden="true"
-    >
+    <span class="grid size-9 shrink-0 place-items-center rounded-[9px] text-primary max-md:hidden sm:size-11 sm:rounded-[10px]" aria-hidden="true">
       <component :is="icon" v-if="icon && typeof icon !== 'string'" :size="20" aria-hidden="true" />
       <AppIcon v-else :icon="icon" :fallback="fallbackIcon" :size="20" />
     </span>
@@ -64,7 +61,9 @@ function handleSearch() {
           <slot name="titleLead" />
           <component :is="headingTag" class="flex max-w-full min-w-0 shrink-0" :data-testid="headingTestId">
             <slot name="title">
-              <span class="block truncate text-[19px] leading-[25px] font-bold tracking-[-0.015em] text-foreground sm:text-[22px] sm:leading-[27px]">
+              <span
+                class="block truncate font-serif text-[21px] leading-7 font-semibold tracking-[-0.015em] text-foreground sm:text-[27px] sm:leading-9"
+              >
                 {{ title }}
               </span>
             </slot>

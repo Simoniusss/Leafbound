@@ -137,13 +137,9 @@ function tileOf(book: BookCard) {
 </script>
 
 <template>
-  <section
-    v-bind="attrs"
-    class="group/scroller flex flex-col rounded-2xl border border-primary/40 bg-card/30 p-3.5 shadow-sm backdrop-blur-[1px] sm:px-4.5 sm:pb-4.5"
-  >
+  <section v-bind="attrs" class="group/scroller flex flex-col border-t border-border pt-5 pb-3">
     <header class="mb-3.25 flex min-h-5 items-center gap-2">
-      <component :is="SHELF_ICONS[type]" :size="16" class="shrink-0 text-primary" aria-hidden="true" />
-      <h2 class="min-w-0 truncate text-[15px] leading-5 font-semibold text-foreground">{{ title }}</h2>
+      <h2 class="min-w-0 truncate font-serif text-xl leading-7 font-semibold text-foreground">{{ title }}</h2>
       <div class="ms-auto flex shrink-0 items-center gap-1 text-[13px] font-medium">
         <template v-if="overflows && !expanded">
           <button

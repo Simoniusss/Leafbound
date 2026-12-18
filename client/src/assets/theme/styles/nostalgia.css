@@ -11,7 +11,7 @@
 ────────────────────────────────────────────────────────────── */
 html[data-style='nostalgia'] {
   --app-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-  --app-font-serif: var(--app-font-sans);
+  --app-font-serif: 'Fraunces Variable', Georgia, serif;
 
   --background: var(--surface-ground);
   --foreground: oklch(0.2 calc(var(--surface-c) * 0.6) var(--surface-h));

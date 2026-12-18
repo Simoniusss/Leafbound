@@ -39,8 +39,8 @@ export default defineConfig({
         'maskable-icon-512x512.png',
       ],
       manifest: {
-        name: 'BookOrbit',
-        short_name: 'BookOrbit',
+        name: 'Leafbound',
+        short_name: 'Leafbound',
         description: 'Your personal book library and reading space',
         theme_color: '#1e1e18',
         background_color: '#fafaf8',
@@ -74,7 +74,7 @@ export default defineConfig({
           {
             name: 'Dashboard',
             short_name: 'Dashboard',
-            url: '/dashboard',
+            url: '/',
             icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }],
           },
           {

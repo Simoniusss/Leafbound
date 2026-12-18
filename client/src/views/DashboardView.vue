@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 import { useDiscoveryAccess } from '@/features/discover/composables/useDiscovery'
 import { useI18n } from 'vue-i18n'
-import { AlertTriangle, Loader2, RefreshCw, Settings2, Sparkles } from '@lucide/vue'
+import { AlertTriangle, Loader2, RefreshCw, Settings2, BookOpen } from '@lucide/vue'
 
 import { useAuth } from '@/features/auth/composables/useAuth'
 import { getDashboardGreetingLabel } from '@/features/dashboard/lib/greeting'
@@ -96,16 +96,18 @@ onUnmounted(() => {
   <div>
     <main class="relative flex-none">
       <!-- Scrollers / Welcome -->
-      <div class="space-y-3.5 pb-8 pt-2 sm:space-y-4.5 sm:pr-2">
+      <div class="space-y-3.5 pb-8 pt-2 sm:space-y-7 sm:pr-2">
         <PageTitleRow
           :class="{ 'animate-fade-up': !props.returningFromPdf }"
           style="animation-delay: 40ms"
           :eyebrow="t('components.sidebar.dashboard')"
-          :icon="Sparkles"
+          :icon="BookOpen"
         >
           <template #title>
-            <span class="block truncate text-[19px] leading-[25px] font-bold tracking-[-0.015em] text-foreground sm:text-[22px] sm:leading-[27px]">
-              {{ greetingText }}<span class="ms-1.5 text-primary">{{ greetingName }}</span>
+            <span
+              class="block truncate font-serif text-xl leading-7 font-medium tracking-[-0.015em] text-foreground sm:text-[34px] sm:leading-[44px]"
+            >
+              {{ greetingText }}<span class="ms-1.5 italic text-primary">{{ greetingName }}</span>
             </span>
           </template>
           <template v-if="libraryState === 'ready' && !arranging" #actions>

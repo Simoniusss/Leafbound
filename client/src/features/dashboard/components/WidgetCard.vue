@@ -50,7 +50,7 @@ function handleRetry() {
   <section
     :aria-labelledby="titleId"
     :aria-busy="state === 'loading'"
-    class="group/card @container relative isolate flex h-55 min-w-0 flex-col overflow-hidden rounded-2xl border border-primary/40 bg-card/30 px-4 pt-3.5 pb-4 shadow-sm backdrop-blur-[1px]"
+    class="group/card @container relative isolate flex h-55 min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card px-4 pt-3.5 pb-4"
   >
     <span v-if="glowSrc" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]" aria-hidden="true">
       <img
@@ -64,7 +64,7 @@ function handleRetry() {
 
     <header class="mb-3.5 flex h-5 shrink-0 items-center gap-2">
       <component :is="icon" :size="16" class="shrink-0 text-primary" aria-hidden="true" />
-      <h2 :id="titleId" class="text-[15px] font-semibold whitespace-nowrap text-foreground">
+      <h2 :id="titleId" class="font-serif text-base font-semibold whitespace-nowrap text-foreground">
         <template v-if="shortTitle">
           <span class="@[380px]:hidden">{{ shortTitle }}</span>
           <span class="hidden @[380px]:inline">{{ title }}</span>

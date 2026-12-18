@@ -29,10 +29,10 @@
   var accent = readStoredValue('accent', 'teal')
   var radius = readStoredValue('radius', 'default')
   var style = readStoredValue('style', 'nostalgia')
-  var surfacePalette = readStoredValue('surfacePalette', 'steel')
+  var surfacePalette = readStoredValue('surfacePalette', 'sepia')
   var rawReach = localStorage.getItem('glowReach')
-  var storedReach = rawReach === null ? 50 : Number(rawReach)
-  var glowReach = isFinite(storedReach) ? Math.min(200, Math.max(0, storedReach)) : 50
+  var storedReach = rawReach === null ? 0 : Number(rawReach)
+  var glowReach = isFinite(storedReach) ? Math.min(200, Math.max(0, storedReach)) : 0
   var glowTexture = readStoredValue('glowTexture', 'galaxy')
   var systemDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches
   var isDark = theme === 'dark' || (theme !== 'light' && systemDark)
