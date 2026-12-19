@@ -11,14 +11,14 @@ This is a modified version of BookOrbit and is not an official BookOrbit release
 Install Docker with Compose. For a fresh install, run the following in a terminal.
 
 ```sh
-git clone --branch leafbound-0.2.0 https://github.com/Simoniusss/Leafbound.git
+git clone --branch leafbound-0.3.0 https://github.com/Simoniusss/Leafbound.git
 cd Leafbound
 mkdir -p books data/app data/postgres
 cp .env.example .env
-docker build -t leafbound:0.2.0 .
+docker build -t leafbound:0.3.0 .
 ```
 
-Set APP_URL in .env to the HTTPS origin you will open on your phone. Set POSTGRES_PASSWORD and JWT_SECRET to separate values generated with `openssl rand -hex 32`. Generate SETUP_BOOTSTRAP_TOKEN with `openssl rand -hex 16`. Keep APP_IMAGE set to leafbound:0.2.0. Point BOOKS_HOST_PATH to your books and check the PUID and PGID permissions.
+Set APP_URL in .env to the HTTPS origin you will open on your phone. Set POSTGRES_PASSWORD and JWT_SECRET to separate values generated with `openssl rand -hex 32`. Generate SETUP_BOOTSTRAP_TOKEN with `openssl rand -hex 16`. Keep APP_IMAGE set to leafbound:0.3.0. Point BOOKS_HOST_PATH to your books and check the PUID and PGID permissions.
 
 Start with `docker compose up -d`. Put a reverse proxy with a trusted TLS certificate in front of port 3000. Open the site and use your bootstrap token to create the first account. These instructions assume a fresh installation. Back up any existing library and database before migrating, as the Compose service and volume names are shared with upstream.
 

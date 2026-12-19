@@ -5,6 +5,9 @@ import android.content.*;
 
 public final class SyncJob extends JobService {
     private static final int ID = 319;
+    /** A file that keeps failing stops automatic retries here; "Sync progress" in the menu still retries it. */
+    private static final int MAX_ATTEMPTS = 10;
+    private static final String TAG = "LeafboundSync";
     private volatile JobParameters running;
 
     static void schedule(Context context) {
@@ -35,10 +38,17 @@ public final class SyncJob extends JobService {
                             Api api = shelf.api();
                             for (int id : shelf.ids("dirty")) {
                                 if (running != params) return;
+                                if (shelf.prefs.getInt("fail" + id, 0) >= MAX_ATTEMPTS) continue;
                                 try {
                                     shelf.sync(api, id);
+                                    // Only a fully acknowledged sync clears the failure counter.
+                                    if (!shelf.prefs.contains("dirty" + id))
+                                        shelf.prefs.edit().remove("fail" + id).apply();
                                 } catch (Api.HttpError e) {
                                     if (e.code == 401) throw e;
+                                    failed(shelf, id, "HTTP " + e.code);
+                                } catch (Exception e) {
+                                    failed(shelf, id, e.getClass().getSimpleName());
                                 }
                             }
                         }
@@ -62,6 +72,12 @@ public final class SyncJob extends JobService {
 
     private void postCompletion(Runnable task) {
         new android.os.Handler(getMainLooper()).post(task);
+    }
+
+    private static void failed(Shelf shelf, int id, String cause) {
+        int attempts = shelf.prefs.getInt("fail" + id, 0) + 1;
+        shelf.prefs.edit().putInt("fail" + id, attempts).apply();
+        android.util.Log.w(TAG, "Progress sync for file " + id + " failed (" + cause + ", attempt " + attempts + ")");
     }
 
     @Override

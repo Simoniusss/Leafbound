@@ -117,7 +117,7 @@ final class Shelf {
     void remove(int id) throws IOException {
         synchronized (LOCK) {
             if (prefs.contains("dirty" + id) || !file(id).delete()) throw new IOException();
-            prefs.edit().remove("book" + id).remove("pos" + id).remove("recent" + id).apply();
+            prefs.edit().remove("book" + id).remove("pos" + id).remove("recent" + id).remove("fail" + id).apply();
         }
     }
 

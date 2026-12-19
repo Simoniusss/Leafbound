@@ -51,6 +51,8 @@ app.use(router)
 app.mount('#app')
 
 // The Android reader clears site data at disconnect and must not cache an offline shell.
+// The attribute only survives from the 0.2.0 WebView app (its user agent made theme-init.js
+// set it); the native app has no WebView, so this check is effectively desktop/PWA only.
 if (import.meta.env.PROD && 'serviceWorker' in navigator && !document.documentElement.hasAttribute('data-leafbound-android')) {
   const register = () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => undefined)
   if (document.readyState === 'complete') void register()

@@ -25,6 +25,9 @@
   }
 
   var root = document.documentElement
+  // Only the Leafbound 0.2.0 WebView app sent this user agent. Current installs are the native
+  // Android app (no WebView), so this branch is dead there and exists solely to keep a 0.2.0
+  // install that has not yet upgraded working against the current client.
   if (navigator.userAgent.includes(' LeafboundAndroid/')) {
     root.setAttribute('data-leafbound-android', '')
     // Also restrict redirects and WebSockets which WebView request interception cannot reliably see.

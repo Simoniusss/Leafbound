@@ -84,6 +84,9 @@ final class Reader {
                     counter = ui.button(nav, "", false, this::jump);
                     ui.stretch(counter);
                     next = ui.button(nav, "Next", true, () -> move(index + 1));
+                    // A one-page book has nothing to page through, so opening it counts as
+                    // reading it: display(true) immediately records 100% progress. Books with
+                    // real pages never save on open; only page turns do (via move()).
                     display(doc.count == 1 && pos.optDouble("percentage", 0) < 100);
                     state.setText(R.string.local);
                     ui.run(
